@@ -1,0 +1,28 @@
+<div class="reading-width">
+
+	<%= content_tag( 'p', "There are a number of places, throughout the application, where the data we have does not support the features we wish to provide. Any revisions to the #{link_to( 'procedure model', 'https://ukparliament.github.io/ontologies/procedure/procedure-ontology')} should aim to fix these gaps.".html_safe ) %>
+
+	<%= content_tag( 'h2', "Core and component procedures" ) %>
+
+	<%= content_tag( 'p', "Procedure listings are broken down by #{link_to( 'core procedures', procedure_main_list_url )} - those being a component of no other procedure - and #{link_to( 'component procedures', procedure_component_list_url )}. This distinction does not yet exist in the data we are working with. For that reason, we key queries off the presence of a procedure description. Procedures having a description are determined to be core procedures. Procedures lacking a description are determined to be component procedures.".html_safe ) %>
+
+	<%= content_tag( 'h2', "Links to hand-drawn procedure maps" ) %>
+
+	<%= content_tag( 'p', "Each procedure features a map page, transcluding the appropriate #{link_to( 'hand-drawn SVG hosted on GitHub', 'https://ukparliament.github.io/ontologies/procedure/maps/' )}. Current data structures do not allow for mappings between procedure identifiers and map URLs. For that reason, those mappings are currently set out in the procedure model's #{content_tag( 'em', 'map_url' )} method.".html_safe ) %>
+
+	<%= content_tag( 'h2', "Listing enabling legislation by A to Z" ) %>
+
+	<%= content_tag( 'p', "As of November 2026, there are three Acts of Parliament in the triplestore whose titles begin with a non-alphabetic character. In all three cases, the initial character is an opening parenthesis. None of these three Acts have enabled an item of secondary legislation since 2017. Should an item of secondary legislation be enabled by an item of legislation whose title begins with a non-alphabetic character, that enabling legislation would not currently appear on listings split by initial character.".html_safe ) %>
+
+	<%= content_tag( 'h2', "Hiding 'mechanical' step collections" ) %>
+
+	<%= content_tag( 'p', "Step collections exist for one of two reasons. They either group business steps in order to reflect how those steps are grouped procedurally, for example: all business steps forming part of the first reading procedure for a public bill in the House of Commons. Or they group business steps in a way that allows client applications to function, for example: all business steps being the start steps of a procedure allowing for a work package subject to a procedure to be parsed. We refer to the latter case as 'mechnical steps'." ) %>
+
+	<%= content_tag( 'p', "Current data structures do not provide a distinction between step collections that are descriptive of procedure and step collections that exist to fulfil a 'mechanical' function. For that reason, the #{content_tag( 'em', 'application controller' )} contains a #{content_tag( 'em', 'register_mechanical_step_collections' ) } method.".html_safe ) %>
+
+	<%= content_tag( 'h2', "Links to explanatory memorandum" ) %>
+
+	<%= content_tag( 'p', "The documents listing for a work package includes links to the legislation and explanatory memorandum. In the code, such links are referred to as #{content_tag( 'em', 'source links' )}. For a treaty, the explanatory memorandum can be found at the same URL as the text of the treaty. For a statutory instrument, the link to the explanatory memorandum must be constructed.".html_safe ) %>
+
+	<%= content_tag( 'p', "It is possible to construct this link for all statutory instruments except those subject to the Legislative Reform Order procedure. For that reason, the #{content_tag( 'em', 'work package model' )} contains an #{content_tag( 'em', 'explanatory_memorandum_link' )} method, which excludes the Legislative Reform Order procedure based on its identifier.".html_safe ) %>
+</div>
