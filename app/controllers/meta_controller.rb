@@ -45,6 +45,24 @@ class MetaController < ApplicationController
     @crumb << { label: 'Useful queries', url: nil }
   end
 
+  def data_hacks
+    @page_title = 'Librarian tools - data hacks'
+    @multiline_page_title = "Librarian tools <span class='subhead'>Data hacks</span>".html_safe
+    @description = 'Librarian tools - data hacks.'
+    @crumb << { label: 'Meta', url: meta_list_url }
+    @crumb << { label: 'Librarian tools', url: meta_librarian_tools_url }
+    @crumb << { label: 'Data hacks', url: nil }
+  end
+
+  def librarian_mode_styles
+    @page_title = 'Librarian tools - librarian mode styles'
+    @multiline_page_title = "Librarian tools <span class='subhead'>Librarian mode styles</span>".html_safe
+    @description = 'Librarian tools - librarian mode styles.'
+    @crumb << { label: 'Meta', url: meta_list_url }
+    @crumb << { label: 'Librarian tools', url: meta_librarian_tools_url }
+    @crumb << { label: 'Librarian mode styles', url: nil }
+  end
+
   def librarian_mode_styles
     @page_title = 'Librarian tools - librarian mode styles'
     @multiline_page_title = "Librarian tools <span class='subhead'>Librarian mode styles</span>".html_safe
