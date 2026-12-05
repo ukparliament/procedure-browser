@@ -14,6 +14,7 @@ module Sparql::Queries::EnablingLegislationByUri
 # We declare the Parliament and ID namespaces.    
 PREFIX : <https://id.parliament.uk/schema/>
 PREFIX id: <https://id.parliament.uk/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 # We select the properties we want to appear in results.
 # If all properties are required, an asterisk can be used between SELECT and WHERE instead of listing properties.
