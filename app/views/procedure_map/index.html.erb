@@ -16,7 +16,7 @@
 		</div>
 	<% end -%>
 	
-	<div id="graphviz">
+	<!-- div id="graphviz">
 		<%= content_tag( 'h2', "Graph visualisation of the #{@procedure.label} procedure" ) %>
 		<script
 			type="text/javascript"
@@ -52,7 +52,7 @@
 			var options = {};
 			var network = new vis.Network(container, data, options);
 		</script>
-	</div>
+	</div -->
 
 	<%= render :partial => 'common/identifier', :object => @procedure %>
 </div>
