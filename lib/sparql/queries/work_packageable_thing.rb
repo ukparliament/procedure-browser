@@ -9,42 +9,25 @@ PREFIX : <https://id.parliament.uk/schema/>
 
 # We select the properties we want to appear in results.
 # If all properties are required, an asterisk can be used between SELECT and WHERE instead of listing properties.
-SELECT ?workPackage ?workPackagedThing ?workPackagedThingName ?procedure ?procedureName ?webLink ?siPrefix ?siNumber ?siYear ?commandPaperPrefix ?commandPaperNumber ?leadGovernmentOrganisationId ?leadGovernmentOrganisationName ?treatySeriesCitation WHERE {
+SELECT ?workPackage ?workPackagedThing ?workPackagedThingName ?procedure ?procedureName ?webLink ?leadId ?leadGovernmentOrganisationName
+WHERE {
+  ?workPackagedThing a :WorkPackagedThing ;
+                     :name ?workPackagedThingName ;
+                     :workPackagedThingHasWorkPackage ?workPackage .
 
+  ?workPackage :workPackageHasProcedure ?procedure .
+  ?procedure :name ?procedureName .
 
-  ?workPackagedThing a :WorkPackagedThing;
-	:name ?workPackagedThingName;
-	:workPackagedThingHasWorkPackage ?workPackage.
-	?workPackage :workPackageHasProcedure ?procedure.
-	?procedure :name ?procedureName. 
-	OPTIONAL {
-    	?workPackagedThing :workPackagedThingHasWorkPackagedThingWebLink ?webLink.
-  	}
-	OPTIONAL {
-    	?workPackagedThing :statutoryInstrumentPaperPrefix ?sIprefix.
-  	}
-	OPTIONAL {
-    	?workPackagedThing :statutoryInstrumentPaperNumber ?sINumber.
-  	}
-	OPTIONAL {	
-    	?workPackagedThing :statutoryInstrumentPaperYear ?sIYear.
-  	}
-	OPTIONAL {
-    	?workPackagedThing :treatyCommandPaperNumber ?commandPaperNumber.
-  	}
-	OPTIONAL {	
-    	?workPackagedThing :treatyCommandPaperPrefix ?commandPaperPrefix.
-  	}
-	OPTIONAL {	
-    	?workPackagedThing :treatyHasLeadGovernmentOrganisation ?leadGovernmentOrganisationId.
-		  ?leadGovernmentOrganisationId :name ?leadGovernmentOrganisationName.
-  	}
-	OPTIONAL {
-    	?workPackagedThing :treatyHasSeriesMembership ?seriesMembershipId.  
-		  ?seriesMembershipId :seriesItemCitation ?treatySeriesCitation.
-  	}
+  OPTIONAL {
+    ?workPackagedThing :workPackagedThingHasWorkPackagedThingWebLink ?webLink .
+  }
 
-	FILTER ( ?workPackagedThing IN ( id:#{work_packageable_thing_id} ) ) 
+  OPTIONAL {
+    ?workPackagedThing :treatyHasLeadGovernmentOrganisation ?leadId .
+    ?leadId :name ?leadGovernmentOrganisationName .
+  }
+
+  FILTER (?workPackagedThing IN (id:#{work_packageable_thing_id}))
 }
     "
   end
