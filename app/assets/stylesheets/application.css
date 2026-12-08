@@ -41,6 +41,7 @@ body.subsection-treaties .subnav a.treaties,
 body.subsection-all .subnav a.all,
 body.subsection-current .subnav a.current,
 body.subsection-main .subnav a.main,
+body.subsection-component .subnav a.component,
 body.subsection-work-packages-current .subnav a.work-packages-current,
 body.subsection-work-packageable-things .subnav a.work-packageable-things,
 body.subsection-treaty-work-packages .subnav a.treaty-work-packages,
@@ -121,6 +122,22 @@ body.subsection-procedure-map .subnav a.procedure-map {
 /* Styling to add additional bottom margin to card lists */
 .card-list {
 	margin-bottom: 1.5em;
+}
+
+/* Styling for the hand-drawn procedure maps */
+#map {
+	margin-bottom: 2em;
+}
+#map img {
+	height: 450px;
+	width: 100%;
+}
+
+/* Styling for the graph visualisation of the procedure maps */
+#graph {
+	border: 1px solid lightgray;
+	height: 800px;
+	width: 100%;
 }
 
 /* Styling for identifier */

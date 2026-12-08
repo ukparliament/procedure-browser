@@ -12,7 +12,10 @@
 	<% else -%>
 	
 		<%# ... we display the title as an h3 with a link %>
-		<%= content_tag( 'h3', link_to( query[0], query[1] ) ) %>
+		<%#= content_tag( 'h3', link_to( query[0], query[1] ) ) %>
+		
+		<%# ... we display the title as an h3 ignoring the link %>
+		<%= content_tag( 'h3', query[0] ) %>
 	<% end -%>
 
 	<%# We display the query in a textarea %>
