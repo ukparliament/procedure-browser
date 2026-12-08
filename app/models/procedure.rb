@@ -89,9 +89,6 @@ class Procedure
       'bERQxiVp' => 'https://ukparliament.github.io/ontologies/procedure/maps/treaties/crag-treaties/components/lords/motions/lords-motions',
     }
   
-  
-    # CRaG Treaties - Lords motions
-  
     # We pull the URL of the map from this procedure from the hash.
     map_urls[ self.id ]
   end
