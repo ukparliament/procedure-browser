@@ -27,10 +27,12 @@ module Sparql::Get::WorkPackageableThing
     
         # ... and create a new work packageable thing object.
         work_packageable_thing = WorkPackageableThing.new
-        work_packageable_thing.identifier = row['WorkPackagedThing']
+        work_packageable_thing.identifier = row['workPackagedThing']
         work_packageable_thing.label = row['workPackagedThingName']
         work_packageable_thing.uri = row['webLink']
-      
+        work_packageable_thing.lead_government_organisation_identifier = row['leadGovernmentOrganisationId']
+        work_packageable_thing.lead_government_organisation_label = row['leadGovernmentOrganisationName']
+        
         # We return the work packageable thing object.
         return work_packageable_thing
       end

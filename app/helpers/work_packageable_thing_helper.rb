@@ -145,5 +145,23 @@ module WorkPackageableThingHelper
     end
     next_link
   end
+  
+  # A method to generate the work packageable thing description sentence.
+  def work_packageable_thing_description( work_packageable_thing )
+    work_packageable_thing_description = ''
+    
+    # If the work packageageable thing has a lead department ...
+    if work_packageable_thing.lead_government_organisation_identifier
+    
+      # ... we construct the led by sentence.
+      work_packageable_thing_description += 'Led by the '
+      work_packageable_thing_description += link_to(work_packageable_thing.lead_government_organisation_label, organisation_accountable_to_parliament_show_url( :organisation_accountable_to_parliament => work_packageable_thing.lead_government_organisation_id ) )
+      work_packageable_thing_description += '.'
+      work_packageable_thing_description = content_tag( 'p', work_packageable_thing_description.html_safe )
+    end
+    
+    # We return the work packageable thing description.
+    work_packageable_thing_description
+  end
 end
 

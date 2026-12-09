@@ -6,6 +6,8 @@ class WorkPackageableThing
   attr_accessor :identifier
   attr_accessor :label
   attr_accessor :uri
+  attr_accessor :lead_government_organisation_identifier
+  attr_accessor :lead_government_organisation_label
   
   def id
     self.identifier.split( '/' ).last
@@ -17,6 +19,10 @@ class WorkPackageableThing
   
   def work_package_id
     self.work_package_identifier.split( '/' ).last
+  end
+  
+  def lead_government_organisation_id
+    self.lead_government_organisation_identifier.split( '/' ).last
   end
   
   def uri_domain
