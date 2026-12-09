@@ -9,7 +9,7 @@ PREFIX : <https://id.parliament.uk/schema/>
 
 # We select the properties we want to appear in results.
 # If all properties are required, an asterisk can be used between SELECT and WHERE instead of listing properties.
-SELECT ?workPackage ?workPackagedThing ?workPackagedThingName ?procedure ?procedureName ?webLink ?leadId ?leadGovernmentOrganisationName
+SELECT ?workPackage ?workPackagedThing ?workPackagedThingName ?procedure ?procedureName ?webLink ?leadGovernmentOrganisationId ?leadGovernmentOrganisationName
 WHERE {
   ?workPackagedThing a :WorkPackagedThing ;
                      :name ?workPackagedThingName ;
@@ -23,8 +23,8 @@ WHERE {
   }
 
   OPTIONAL {
-    ?workPackagedThing :treatyHasLeadGovernmentOrganisation ?leadId .
-    ?leadId :name ?leadGovernmentOrganisationName .
+    ?workPackagedThing :treatyHasLeadGovernmentOrganisation ?leadGovernmentOrganisationId .
+    ?leadGovernmentOrganisationId :name ?leadGovernmentOrganisationName .
   }
 
   FILTER (?workPackagedThing IN (id:#{work_packageable_thing_id}))
