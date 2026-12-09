@@ -15,9 +15,9 @@ module Sparql::Queries::OrganisationAccountableToParliamentWorkPackages
                               }
                 ?Organisations :name ?Name;
                                :layingBodyHasLaying ?Laying;
-                               :businessItemHasProcedureStep ?Step;
+                               :businessItemHasProcedureStep ?laidStep;
                                 :layingDate ?LaidDate.
-        filter (?Step in (id:cspzmb6w, id:isWn7s3K))
+        filter (?laidStep in (id:cspzmb6w, id:isWn7s3K))
           ?Laying :layingHasLaidThing ?LaidThing.
                       filter (?Step in (id:cspzmb6w, id:isWn7s3K))
                 ?LaidThing :name ?LaidThingName. 
