@@ -14,7 +14,7 @@ module Sparql::Queries::OrganisationAccountableToParliamentWorkPackagesAll
               ?Organisations a :ArmsLengthBody.
                               }
                 ?Organisations :name ?Name;
-                               :layingBodyHasLaying ?Laying;
+                               :layingBodyHasLaying ?Laying.
                                ?Laying :layingHasLaidThing ?LaidThing.
                      
                 ?LaidThing :name ?LaidThingName; 
