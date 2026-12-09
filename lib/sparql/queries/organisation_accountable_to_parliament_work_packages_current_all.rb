@@ -16,9 +16,8 @@ module Sparql::Queries::OrganisationAccountableToParliamentWorkPackagesCurrentAl
                 ?Organisations :name ?Name;
                                :layingBodyHasLaying ?Laying.
           ?Laying :layingHasLaidThing ?LaidThing.
-                      filter (?Step in (id:cspzmb6w, id:isWn7s3K))
-                ?LaidThing :name ?LaidThingName. 
-                ?LaidThing :workPackagedThingHasWorkPackage ?workPackage.
+                ?LaidThing :name ?LaidThingName; 
+                :workPackagedThingHasWorkPackage ?workPackage.
                                    ?workPackage :workPackageHasProcedure ?procedure.
                         ?procedure :name ?procedureName.
                        optional { ?workPackage :workPackageHasCalculationStyle ?calculationStyle. 
