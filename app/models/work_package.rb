@@ -28,6 +28,9 @@ class WorkPackage < ApplicationRecord
   attr_accessor :work_packageable_thing_link
   attr_accessor :laying_body_identifier
   attr_accessor :laying_body_label
+  attr_accessor :day_count
+  attr_accessor :is_clock_frozen
+  
   attr_accessor :si_number
   attr_accessor :si_year
   attr_accessor :si_prefix
