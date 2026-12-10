@@ -13,6 +13,22 @@ class LookupController < ApplicationController
     
       # ... we create an array of items in the path.
       path_items = lookup_uri.path.split( '/' )
+        
+      # If the second item in the array is 'id' ...
+      if path_items[1] == 'id'
+
+        # ... we know the URI passed in a non-information resource ID-based URI ...
+        # ... so we replace 'www.legislation.gov.uk/id/' with 'www.legislation.gov.uk/' ...
+        # ... in order to get the information resource URI ...
+        legislation_gov_uk_uri.sub!( 'www.legislation.gov.uk/id/', 'www.legislation.gov.uk/' )
+
+        # ... parse the information resource URI ...
+        lookup_uri = URI.parse( legislation_gov_uk_uri )
+
+        # ... and create a new array of items in the path.
+        path_items = lookup_uri.path.split( '/' )
+      end
+      
       
       # If the second item in the array is 'ukpga' ...
       if path_items[1] == 'ukpga'
